@@ -18,7 +18,7 @@ gem "stimulus-rails"
 gem "jbuilder"
 gem "rails_event_store"
 gem "arkency-command_bus", "~> 0.4"
-gem "jwt", "~> 2.10"
+gem "jwt", "~> 3.3"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
