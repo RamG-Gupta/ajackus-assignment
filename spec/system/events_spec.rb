@@ -1,7 +1,7 @@
 require "rails_helper"
 
 RSpec.describe "Event listing", type: :system do
-  before { driven_by :selenium, using: :headless_chrome }
+  before { driven_by :headless_chrome }
 
   it "shows event details, vote counts, and disabled vote controls before sign-in" do
     event = Event.create!(
