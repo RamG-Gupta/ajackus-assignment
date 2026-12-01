@@ -96,6 +96,12 @@ jobs:
         with:
           bundler-cache: true
 
+      - name: Set up test database
+        env:
+          RAILS_ENV: test
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432
+        run: bundle exec rails db:test:prepare
+
       - name: Run tests
         env:
           RAILS_ENV: test
@@ -125,7 +131,7 @@ jobs:
 
     steps:
       - name: Install packages
-        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y libpq-dev libvips
+        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y libpq-dev libvips google-chrome-stable
 
       - name: Checkout code
         uses: actions/checkout@v4
@@ -134,6 +140,12 @@ jobs:
         uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
+
+      - name: Set up test database
+        env:
+          RAILS_ENV: test
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432
+        run: bundle exec rails db:test:prepare
 
       - name: Run System Tests
         env:
